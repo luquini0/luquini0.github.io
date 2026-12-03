@@ -1002,9 +1002,11 @@
 
     var EXPERIENCE_LIST = function(){ return [
       'IT Support — Remote Hero (' + tr('EE. UU., remoto, actual','USA, remote, current') + ')',
+      tr('Creador & Desarrollador — Social Studio Suite (2026–presente)', 'Creator & Developer — Social Studio Suite (2026–present)'),
       'Owner — Sacred Circles (2026–' + tr('presente','present') + ')',
       'App Developer — Play Comunidad (2026–' + tr('presente','present') + ')',
       tr('Consultor IT — GEOBOX (2026–presente)', 'IT Consultant — GEOBOX (2026–present)'),
+      tr('Desarrollador de plataforma gamificada — Tap Mundial 2026', 'Gamified Platform Developer — Tap Mundial 2026'),
       tr('Consultor IT & Desarrollador Web — Ríe La Huerta (2018–2025)', 'IT Consultant & Web Developer — Ríe La Huerta (2018–2025)'),
       tr('Desarrollo de tienda online — Brader Hops (2016–2025)', 'Online Store Development — Brader Hops (2016–2025)'),
       tr('Owner — Luquini0, España (2018–presente)', 'Owner — Luquini0, Spain (2018–present)'),

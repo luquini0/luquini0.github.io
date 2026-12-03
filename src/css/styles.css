@@ -432,10 +432,11 @@ body:not([data-lang]) .t{visibility:hidden;}
 .suite-card p{color:#aaa7c6; font-size:14.5px; max-width:68ch;}
 .suite-tag,.suite-cta{display:inline-block; font-family:'JetBrains Mono', monospace; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#17c964;}
 .suite-cta{margin-top:14px; color:#f5f4ff; border:2px solid #8b5cf6; padding:8px 14px;}
-@media (max-width:700px){.suite-card{flex-direction:column; text-align:center; padding:22px;} .suite-mark{width:110px; height:110px;}}
+@media (max-width:700px){.suite-card .pc-tags{justify-content:center;} .suite-card{flex-direction:column; text-align:center; padding:22px;} .suite-mark{width:110px; height:110px;}}
 @media (min-width:641px){.projects-grid.duo{grid-template-columns:repeat(2,1fr);}}
-.toolbox{margin-top:30px;}
-.toolbox + .pgroup-title{margin-top:48px;}
+.suite-card .pc-tags{margin-top:12px;}
+.suite-card .pc-tags span{color:#c9c6e4; background:#17172a; border-color:#35355a;}
+.suite-card + .projects-grid + .pgroup-title{margin-top:48px;}
 
 /* ---------- Timeline ---------- */
 .timeline{position:relative; padding-left:28px; border-left:3px solid var(--text);}
