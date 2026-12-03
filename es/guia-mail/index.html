@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPF, DKIM y DMARC paso a paso | Luquini0</title>
+<meta name="description" content="Cómo configurar SPF, DKIM y DMARC en orden para que tu correo llegue a la bandeja de entrada y nadie suplante tu dominio.">
+<link rel="canonical" href="https://luquini0.github.io/es/guia-mail/">
+<link rel="alternate" hreflang="en" href="https://luquini0.github.io/guia-mail/">
+<link rel="alternate" hreflang="es" href="https://luquini0.github.io/es/guia-mail/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luquini0">
+<meta property="og:title" content="SPF, DKIM y DMARC paso a paso | Luquini0">
+<meta property="og:description" content="Cómo configurar SPF, DKIM y DMARC en orden para que tu correo llegue a la bandeja de entrada y nadie suplante tu dominio.">
+<meta property="og:url" content="https://luquini0.github.io/es/guia-mail/">
+<meta property="og:image" content="https://luquini0.github.io/og-image.png">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#080807">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4P9CDLRZHD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4P9CDLRZHD');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#080807;--panel:#111110;--border:#333230;--text:#f4f2ea;--dim:#a3a096;--accent:#008c33;--blue:#2f8bff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--border);padding:14px 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand,.tag,code,pre,.back,footer{font-family:'JetBrains Mono',ui-monospace,monospace}
+.brand{color:var(--text);text-decoration:none;font-weight:600}.brand b{color:var(--accent)}
+.back{color:var(--dim);font-size:.85rem;text-decoration:none}.back:hover{color:var(--blue)}
+.tag{color:var(--accent);font-size:.85rem;margin:40px 0 10px}
+h1,h2{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(1.8rem,6vw,2.7rem);margin-bottom:16px}
+h2{font-size:1.4rem;margin:38px 0 10px;padding-left:12px;border-left:4px solid var(--accent)}
+.lead{color:var(--dim);font-size:1.1rem}
+p,ul,ol,pre{margin:0 0 14px}li{margin-bottom:6px}
+a{color:var(--blue)}
+code{background:var(--panel);border:1px solid var(--border);padding:1px 6px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:2px solid var(--border);padding:14px;overflow-x:auto}pre code{border:0;padding:0}
+.notice{background:var(--panel);border:2px solid var(--accent);box-shadow:6px 6px 0 0 var(--accent);padding:16px;margin:26px 6px 10px 0}
+ul.check{list-style:none;padding:0}
+ul.check li{background:var(--panel);border:2px solid var(--border);padding:10px 12px 10px 40px;position:relative}
+ul.check li::before{content:"[ ]";position:absolute;left:10px;font-family:'JetBrains Mono',monospace;color:var(--accent)}
+.cta{border:2px solid var(--border);background:var(--panel);padding:20px;margin:44px 6px 30px 0;box-shadow:6px 6px 0 0 var(--blue)}
+.cta h2{border:0;padding:0;margin:0 0 8px;font-size:1.2rem}
+footer{border-top:2px solid var(--border);padding:20px 0 40px;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim)}
+.other{display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:480px){h2{font-size:1.2rem}.wrap{padding:0 16px}}
+@media print{header.top,footer,.cta{display:none}body{background:#fff;color:#000}pre,code,ul.check li,.notice{background:#fff;color:#000;border-color:#000;box-shadow:none}a{color:#000}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><b>&gt;</b> luquini0</a><a class="back" href="/guia-mail/">English</a><a class="back" href="/">&larr; volver al sitio</a></div></header>
+<main class="wrap">
+<p class="tag">// guía / correo</p>
+<h1>SPF, DKIM y DMARC, paso a paso</h1>
+<p class="lead">Tres registros DNS definen si tu correo llega a la bandeja de entrada y si alguien puede hacerse pasar por tu dominio. Configuralos en este orden.</p>
+<div class="notice" role="note"><strong>Antes de empezar:</strong> anotá todos los servicios que envían correo con tu dominio (proveedor de mail, newsletter, facturación, CRM, formularios). Olvidar uno es la causa más común de que el correo legítimo empiece a fallar.</div>
+<h2>Qué hace cada uno</h2>
+<ul>
+<li><strong>SPF</strong> lista qué servidores pueden enviar correo de tu dominio.</li>
+<li><strong>DKIM</strong> firma cada mensaje; se verifica con una clave pública en tu DNS.</li>
+<li><strong>DMARC</strong> dice qué hacer cuando SPF y DKIM fallan <em>en alineación con el dominio visible del remitente</em>, y adónde mandar reportes.</li>
+</ul>
+<h2>Paso 1: SPF</h2>
+<p>Publicá un registro TXT en la raíz del dominio (<code>@</code>) con el valor que indique tu proveedor. Ejemplo con Google Workspace:</p>
+<pre><code>v=spf1 include:_spf.google.com ~all</code></pre>
+<ul>
+<li>Solo <strong>un</strong> registro SPF por nombre. Con dos, los receptores devuelven error permanente.</li>
+<li>La evaluación tiene un límite de <strong>10</strong> términos que consultan DNS (<code>include</code>, <code>a</code>, <code>mx</code>, etc.).</li>
+<li><code>~all</code> es un buen comienzo; <code>-all</code> cuando estés seguro de que la lista está completa.</li>
+</ul>
+<h2>Paso 2: DKIM</h2>
+<ol>
+<li>En la consola de tu proveedor generá la clave DKIM. Te da un <strong>selector</strong> y un valor.</li>
+<li>Publicalo en <code>selector._domainkey.tudominio.com</code> como TXT (o CNAME, según indiquen).</li>
+<li>Volvé a la consola y activá la firma.</li>
+<li>Repetilo con cada servicio que envíe con tu dominio.</li>
+</ol>
+<h2>Paso 3: DMARC en modo monitoreo</h2>
+<p>Publicá un TXT en <code>_dmarc.tudominio.com</code>:</p>
+<pre><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com</code></pre>
+<p><code>p=none</code> solo observa. La dirección <code>rua</code> recibe reportes agregados (XML, en general diarios). Leelos para encontrar remitentes legítimos que todavía fallan.</p>
+<h2>Paso 4: endurecer de a poco</h2>
+<ol>
+<li>Cuando todo lo legítimo pasa, usá <code>p=quarantine</code> (lo sospechoso va a spam).</li>
+<li>Tras un período sin problemas, <code>p=reject</code> (se rechaza lo que falla).</li>
+<li>Opcional: <code>pct</code> aplica la política a un porcentaje mientras avanzás.</li>
+</ol>
+<h2>Cómo probar</h2>
+<pre><code>dig +short TXT yourdomain.com
+dig +short TXT selector._domainkey.yourdomain.com
+dig +short TXT _dmarc.yourdomain.com</code></pre>
+<p>Muestran SPF, DKIM y DMARC, en ese orden. Después mandá un mail a una cuenta de Gmail, abrí "Mostrar original" y buscá <code>SPF: PASS</code>, <code>DKIM: PASS</code> y <code>DMARC: PASS</code>. Probá cada servicio que envía.</p>
+<h2>Errores comunes</h2>
+<ul>
+<li>Dos registros SPF, o más de 10 consultas.</li>
+<li>Olvidar un remitente y saltar a <code>p=reject</code>.</li>
+<li>Publicar la clave DKIM y no activar la firma.</li>
+<li>Dominios que no envían correo: igual se pueden suplantar. <code>v=spf1 -all</code> más una política DMARC avisa que de ahí no sale correo.</li>
+</ul>
+<h2>Checklist</h2>
+<ul class="check">
+<li>Listé todos los servicios que envían con mi dominio.</li>
+<li>Un solo SPF, con menos de 10 consultas, que los cubre a todos.</li>
+<li>DKIM publicado y firma activada en cada uno.</li>
+<li>DMARC en <code>_dmarc</code> con <code>p=none</code> y dirección de reportes.</li>
+<li>Leí los reportes y corregí las fallas legítimas.</li>
+<li>Pasé a quarantine y después a reject cuando fue seguro.</li>
+<li>Los dominios estacionados declaran que no envían correo.</li>
+</ul>
+<div class="cta">
+<h2>¿Te sirvió?</h2>
+<p>Seguime en Instagram <a href="https://www.instagram.com/luquini0/" rel="noopener">@luquini0</a>. Si tenés una duda o querés contarme tu caso, escribime cuando quieras. Sin apuro y sin compromiso. También hago <a href="/es/audit/">auditorías gratis</a>.</p>
+</div>
+</main>
+<footer><div class="wrap other"><span>Más guías:</span><a href="/es/guia-automatizacion/">Automatización</a><a href="/es/guia-ia-segura/">IA segura</a><a href="/es/guia-equipo/">Equipo antiestafas</a><a href="/guia-backup/">Backup</a><a href="/guia-auditoria/">Auditoría</a><a href="/guia-seo/">SEO técnico</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usar IA en el trabajo sin perder el control: checklist práctica | Luquini0</title>
+<meta name="description" content="Checklist práctica para usar IA en el trabajo: inyección de prompts, servidores MCP y permisos, revisión de código generado y cuidado de claves.">
+<link rel="canonical" href="https://luquini0.github.io/es/guia-ia-segura/">
+<link rel="alternate" hreflang="en" href="https://luquini0.github.io/guia-ia-segura/">
+<link rel="alternate" hreflang="es" href="https://luquini0.github.io/es/guia-ia-segura/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luquini0">
+<meta property="og:title" content="Usar IA en el trabajo sin perder el control: checklist práctica | Luquini0">
+<meta property="og:description" content="Checklist práctica para usar IA en el trabajo: inyección de prompts, servidores MCP y permisos, revisión de código generado y cuidado de claves.">
+<meta property="og:url" content="https://luquini0.github.io/es/guia-ia-segura/">
+<meta property="og:image" content="https://luquini0.github.io/og-image.png">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#080807">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4P9CDLRZHD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4P9CDLRZHD');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#080807;--panel:#111110;--border:#333230;--text:#f4f2ea;--dim:#a3a096;--accent:#008c33;--blue:#2f8bff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--border);padding:14px 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand,.tag,code,pre,.back,footer{font-family:'JetBrains Mono',ui-monospace,monospace}
+.brand{color:var(--text);text-decoration:none;font-weight:600}.brand b{color:var(--accent)}
+.back{color:var(--dim);font-size:.85rem;text-decoration:none}.back:hover{color:var(--blue)}
+.tag{color:var(--accent);font-size:.85rem;margin:40px 0 10px}
+h1,h2{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(1.8rem,6vw,2.7rem);margin-bottom:16px}
+h2{font-size:1.4rem;margin:38px 0 10px;padding-left:12px;border-left:4px solid var(--accent)}
+.lead{color:var(--dim);font-size:1.1rem}
+p,ul,ol,pre{margin:0 0 14px}li{margin-bottom:6px}
+a{color:var(--blue)}
+code{background:var(--panel);border:1px solid var(--border);padding:1px 6px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:2px solid var(--border);padding:14px;overflow-x:auto}pre code{border:0;padding:0}
+.notice{background:var(--panel);border:2px solid var(--accent);box-shadow:6px 6px 0 0 var(--accent);padding:16px;margin:26px 6px 10px 0}
+ul.check{list-style:none;padding:0}
+ul.check li{background:var(--panel);border:2px solid var(--border);padding:10px 12px 10px 40px;position:relative}
+ul.check li::before{content:"[ ]";position:absolute;left:10px;font-family:'JetBrains Mono',monospace;color:var(--accent)}
+.cta{border:2px solid var(--border);background:var(--panel);padding:20px;margin:44px 6px 30px 0;box-shadow:6px 6px 0 0 var(--blue)}
+.cta h2{border:0;padding:0;margin:0 0 8px;font-size:1.2rem}
+footer{border-top:2px solid var(--border);padding:20px 0 40px;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim)}
+.other{display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:480px){h2{font-size:1.2rem}.wrap{padding:0 16px}}
+@media print{header.top,footer,.cta{display:none}body{background:#fff;color:#000}pre,code,ul.check li,.notice{background:#fff;color:#000;border-color:#000;box-shadow:none}a{color:#000}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><b>&gt;</b> luquini0</a><a class="back" href="/guia-ia-segura/">English</a><a class="back" href="/">&larr; volver al sitio</a></div></header>
+<main class="wrap">
+<p class="tag">// guía / ia segura</p>
+<h1>Usar IA en el trabajo sin perder el control</h1>
+<p class="lead">Las herramientas de IA son útiles y también son software que lee texto no confiable y a veces tiene tus permisos. Tratalas en consecuencia.</p>
+<h2>1. Inyección de prompts: un texto puede traer instrucciones</h2>
+<p>Un modelo no puede distinguir de forma confiable tus instrucciones de las escondidas en una web, un documento, un correo o un comentario de código que le pediste leer. En la edición 2026 del OWASP Top 10 para aplicaciones con LLM, la inyección de prompts sigue primera, y la agencia excesiva (un LLM que puede usar herramientas, modificar archivos o enviar correos) subió del sexto al tercer puesto. En la práctica:</p>
+<ul>
+<li>Todo lo que el modelo lee de afuera (web, bandeja de entrada, tickets, archivos compartidos) es entrada no confiable.</li>
+<li>Cuanto más puede hacer un asistente, más caro sale una instrucción plantada. Limitá las acciones, no solo los prompts.</li>
+<li>Pedí confirmación para todo lo que envíe datos, borre, pague o cambie permisos.</li>
+<li>No uses "ignorá instrucciones maliciosas" como única defensa.</li>
+</ul>
+<h2>2. Servidores MCP y permisos</h2>
+<p>El Model Context Protocol permite que un asistente use herramientas mediante servidores que vos conectás. Cada servidor es código con algún acceso a tus archivos, cuentas o red.</p>
+<ul>
+<li>Instalá solo servidores cuyo código y responsable puedas revisar.</li>
+<li>Dales el mínimo acceso: solo lectura si se puede, una cuenta o token propio, una carpeta y no todo el disco.</li>
+<li>Preferí que pidan aprobación para escribir, y leé lo que aprobás.</li>
+<li>Quitá los que dejaste de usar.</li>
+<li>No dejes credenciales de producción al alcance de un asistente que lee contenido no confiable.</li>
+</ul>
+<h2>3. Revisar el código generado</h2>
+<ul>
+<li>Leelo como el pull request de un desconocido. Si no lo podés explicar, no lo publiques.</li>
+<li>Ejecutalo y probalo primero en un entorno descartable.</li>
+<li>Revisá cada dependencia que agrega: que exista, que sea la correcta y que tenga mantenimiento. Los modelos a veces sugieren paquetes que no existen.</li>
+<li>Mirá con lupa autenticación, entradas, SQL, comandos de shell, rutas de archivos y pedidos de red.</li>
+<li>Pasale linters, auditoría de dependencias y escáner de secretos.</li>
+</ul>
+<h2>4. Claves y secretos</h2>
+<ul>
+<li>No pegues claves, contraseñas ni datos de clientes en un prompt, salvo que tu organización haya aprobado esa herramienta para esos datos.</li>
+<li>Guardá secretos en variables de entorno o un gestor, nunca en el código.</li>
+<li>Activá el escaneo de secretos. Si una clave se filtra, primero rotala y después limpiá el historial.</li>
+<li>Dales a los asistentes claves propias y limitadas, para poder revocarlas sin romper todo.</li>
+</ul>
+<h2>5. Datos y responsabilidad</h2>
+<ul>
+<li>Sabé adónde van tus prompts y si se guardan o se usan para entrenar según tu plan.</li>
+<li>Definan en equipo qué datos nunca van a herramientas externas.</li>
+<li>El responsable del resultado sos vos: verificá datos, números y citas.</li>
+</ul>
+<h2>Checklist</h2>
+<ul class="check">
+<li>Trato como no confiable todo lo que el asistente lee de afuera.</li>
+<li>Enviar, borrar, pagar o cambiar accesos requiere mi confirmación.</li>
+<li>Cada servidor MCP está revisado, con permisos mínimos y en uso.</li>
+<li>Reviso el código generado y sus dependencias antes de integrarlo.</li>
+<li>No hay secretos en prompts ni en el código; el escaneo está activo.</li>
+<li>Los asistentes usan claves propias y revocables.</li>
+<li>Mi equipo tiene una regla escrita sobre qué datos pueden usarse.</li>
+</ul>
+<div class="cta">
+<h2>¿Te sirvió?</h2>
+<p>Seguime en Instagram <a href="https://www.instagram.com/luquini0/" rel="noopener">@luquini0</a>. Si tenés una duda o querés contarme tu caso, escribime cuando quieras. Sin apuro y sin compromiso. También hago <a href="/es/audit/">auditorías gratis</a>.</p>
+</div>
+</main>
+<footer><div class="wrap other"><span>Más guías:</span><a href="/es/guia-automatizacion/">Automatización</a><a href="/es/guia-mail/">Correo (SPF/DKIM/DMARC)</a><a href="/es/guia-equipo/">Equipo antiestafas</a><a href="/guia-backup/">Backup</a><a href="/guia-auditoria/">Auditoría</a><a href="/guia-seo/">SEO técnico</a></div></footer>
+</body>
+</html>

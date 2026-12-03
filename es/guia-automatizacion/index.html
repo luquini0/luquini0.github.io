@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tres automatizaciones chicas para IT: certificados y alertas KEV de CISA | Luquini0</title>
+<meta name="description" content="Script en bash para vencimiento de certificados, vigilante del catálogo KEV de CISA en Node, GitHub Actions programado y receta en n8n.">
+<link rel="canonical" href="https://luquini0.github.io/es/guia-automatizacion/">
+<link rel="alternate" hreflang="en" href="https://luquini0.github.io/guia-automatizacion/">
+<link rel="alternate" hreflang="es" href="https://luquini0.github.io/es/guia-automatizacion/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Luquini0">
+<meta property="og:title" content="Tres automatizaciones chicas para IT: certificados y alertas KEV de CISA | Luquini0">
+<meta property="og:description" content="Script en bash para vencimiento de certificados, vigilante del catálogo KEV de CISA en Node, GitHub Actions programado y receta en n8n.">
+<meta property="og:url" content="https://luquini0.github.io/es/guia-automatizacion/">
+<meta property="og:image" content="https://luquini0.github.io/og-image.png">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#080807">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4P9CDLRZHD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4P9CDLRZHD');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#080807;--panel:#111110;--border:#333230;--text:#f4f2ea;--dim:#a3a096;--accent:#008c33;--blue:#2f8bff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--border);padding:14px 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand,.tag,code,pre,.back,footer{font-family:'JetBrains Mono',ui-monospace,monospace}
+.brand{color:var(--text);text-decoration:none;font-weight:600}.brand b{color:var(--accent)}
+.back{color:var(--dim);font-size:.85rem;text-decoration:none}.back:hover{color:var(--blue)}
+.tag{color:var(--accent);font-size:.85rem;margin:40px 0 10px}
+h1,h2{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(1.8rem,6vw,2.7rem);margin-bottom:16px}
+h2{font-size:1.4rem;margin:38px 0 10px;padding-left:12px;border-left:4px solid var(--accent)}
+.lead{color:var(--dim);font-size:1.1rem}
+p,ul,ol,pre{margin:0 0 14px}li{margin-bottom:6px}
+a{color:var(--blue)}
+code{background:var(--panel);border:1px solid var(--border);padding:1px 6px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--panel);border:2px solid var(--border);padding:14px;overflow-x:auto}pre code{border:0;padding:0}
+.notice{background:var(--panel);border:2px solid var(--accent);box-shadow:6px 6px 0 0 var(--accent);padding:16px;margin:26px 6px 10px 0}
+ul.check{list-style:none;padding:0}
+ul.check li{background:var(--panel);border:2px solid var(--border);padding:10px 12px 10px 40px;position:relative}
+ul.check li::before{content:"[ ]";position:absolute;left:10px;font-family:'JetBrains Mono',monospace;color:var(--accent)}
+.cta{border:2px solid var(--border);background:var(--panel);padding:20px;margin:44px 6px 30px 0;box-shadow:6px 6px 0 0 var(--blue)}
+.cta h2{border:0;padding:0;margin:0 0 8px;font-size:1.2rem}
+footer{border-top:2px solid var(--border);padding:20px 0 40px;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim)}
+.other{display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:480px){h2{font-size:1.2rem}.wrap{padding:0 16px}}
+@media print{header.top,footer,.cta{display:none}body{background:#fff;color:#000}pre,code,ul.check li,.notice{background:#fff;color:#000;border-color:#000;box-shadow:none}a{color:#000}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><b>&gt;</b> luquini0</a><a class="back" href="/guia-automatizacion/">English</a><a class="back" href="/">&larr; volver al sitio</a></div></header>
+<main class="wrap">
+<p class="tag">// guía / automatización</p>
+<h1>Tres automatizaciones chicas que evitan emergencias aburridas</h1>
+<p class="lead">Un certificado vencido o una falla conocida sin parchear no son cosas raras: son cosas que nadie tenía asignado mirar. Que las mire un script.</p>
+<div class="notice" role="note"><strong>Alcance:</strong> usalos solo con dominios y software tuyos o que administrás. Solo leen datos públicos.</div>
+<h2>1. Aviso de vencimiento de certificado (bash + OpenSSL)</h2>
+<p>Lee el certificado del servidor y termina con error si vence dentro de N días (21 por defecto). Guardalo como <code>certcheck.sh</code>:</p>
+<pre><code>#!/usr/bin/env bash
+# Usage: ./certcheck.sh example.com [days]
+set -u
+host="${1:?usage: certcheck.sh host [days]}"
+days="${2:-21}"
+cert="$(echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null | openssl x509 2>/dev/null)"
+if [ -z "$cert" ]; then echo "ERROR: could not read a certificate from $host:443"; exit 2; fi
+expires="$(echo "$cert" | openssl x509 -noout -enddate | cut -d= -f2)"
+if echo "$cert" | openssl x509 -noout -checkend $((days * 86400)) >/dev/null; then
+  echo "OK: $host certificate valid for more than $days days (expires $expires)"
+else
+  echo "WARNING: $host certificate expires within $days days (expires $expires)"; exit 1
+fi</code></pre>
+<p>Código 0: todo bien; 1: está por vencer; 2: no pudo leerlo. Probalo con un número grande (<code>./certcheck.sh tusitio.com 400</code>) para ver el aviso.</p>
+<h2>2. Vigilante del catálogo KEV de CISA (Node 18+)</h2>
+<p>CISA publica en JSON las vulnerabilidades explotadas conocidas. Este script lista las agregadas en los últimos N días que coinciden con lo que usás. Guardalo como <code>kev-watch.mjs</code>:</p>
+<pre><code>// Usage: node kev-watch.mjs "fortinet,wordpress,apache" 7
+const URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
+const terms = (process.argv[2] || "").toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+const days = Number(process.argv[3] || 7);
+if (!terms.length) { console.error('usage: node kev-watch.mjs "vendor1,product2" [days]'); process.exit(2); }
+
+const res = await fetch(URL);
+if (!res.ok) { console.error("KEV feed error: HTTP " + res.status); process.exit(2); }
+const { vulnerabilities } = await res.json();
+
+const since = Date.now() - days * 86400_000;
+const hits = vulnerabilities.filter(v =>
+  Date.parse(v.dateAdded) >= since &&
+  terms.some(t => `${v.vendorProject} ${v.product}`.toLowerCase().includes(t)));
+
+for (const v of hits) {
+  console.log(`${v.cveID}  ${v.vendorProject} ${v.product}  added ${v.dateAdded}  due ${v.dueDate}`);
+  console.log(`  ${v.vulnerabilityName}`);
+}
+console.log(hits.length ? `${hits.length} match(es) in the last ${days} days.` : `No matches in the last ${days} days.`);
+process.exit(hits.length ? 1 : 0);</code></pre>
+<p>Termina con 1 cuando hay coincidencias, así un programador de tareas lo marca como falla. Busca texto en fabricante y producto. <code>dueDate</code> es el plazo para agencias federales de EE. UU.; a vos te sirve como medida de urgencia.</p>
+<h2>3. Programar los dos con GitHub Actions</h2>
+<p>Poné los scripts en un repositorio y agregá <code>.github/workflows/watch.yml</code>:</p>
+<pre><code>name: watch
+on:
+  schedule:
+    - cron: "17 6 * * *"   # every day at 06:17 UTC
+  workflow_dispatch:        # lets you run it by hand
+jobs:
+  certs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash certcheck.sh yoursite.com 21
+  kev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node kev-watch.mjs "wordpress,apache,fortinet" 2</code></pre>
+<p>Si una tarea falla, la corrida queda en rojo. Según la documentación de GitHub: los horarios son UTC, el intervalo mínimo es 5 minutos, puede haber demoras, y en repositorios públicos las tareas programadas se desactivan tras 60 días sin actividad. Poné un recordatorio o usá cron.</p>
+<h2>Alternativa con cron</h2>
+<pre><code>17 6 * * * /opt/watch/certcheck.sh yoursite.com 21 || echo "cert warning" | mail -s "cert" you@yourdomain.com</code></pre>
+<p>Necesita que el comando <code>mail</code> funcione en esa máquina.</p>
+<h2>4. La misma idea en n8n</h2>
+<p><a href="/guia-automatizacion/downloads/cisa-kev-alert.n8n.json" download>Descargar el flujo n8n (cisa-kev-alert.n8n.json)</a>. En n8n: <strong>Workflows &rarr; Import from file</strong>. Tiene cinco nodos: disparo diario, configuración (tus palabras y días), pedido HTTP al JSON, filtro en código y aviso por Telegram. Si nada coincide, no envía nada.</p>
+<p>Antes de activarlo, elegí tu credencial y chat de Telegram (o cambiá el nodo) y probá con <code>days</code> en 30 para verlo disparar.</p>
+<h2>Checklist</h2>
+<ul class="check">
+<li>Tengo la lista de dominios cuyo certificado depende de mí.</li>
+<li>Una tarea programada los revisa y falla fuerte a menos de 21 días.</li>
+<li>Sé qué productos uso y el vigilante KEV usa esos nombres.</li>
+<li>Probé las alertas forzando una coincidencia.</li>
+<li>Una persona concreta recibe el aviso y sabe qué hacer.</li>
+<li>Sé cómo podría apagarse la programación sin que me entere.</li>
+</ul>
+<div class="cta">
+<h2>¿Te sirvió?</h2>
+<p>Seguime en Instagram <a href="https://www.instagram.com/luquini0/" rel="noopener">@luquini0</a>. Si tenés una duda o querés contarme tu caso, escribime cuando quieras. Sin apuro y sin compromiso. También hago <a href="/es/audit/">auditorías gratis</a>.</p>
+</div>
+</main>
+<footer><div class="wrap other"><span>Más guías:</span><a href="/es/guia-ia-segura/">IA segura</a><a href="/es/guia-mail/">Correo (SPF/DKIM/DMARC)</a><a href="/es/guia-equipo/">Equipo antiestafas</a><a href="/guia-backup/">Backup</a><a href="/guia-auditoria/">Auditoría</a><a href="/guia-seo/">SEO técnico</a></div></footer>
+</body>
+</html>

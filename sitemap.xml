@@ -78,4 +78,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://luquini0.github.io/es/guia-ia-segura/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://luquini0.github.io/es/guia-mail/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://luquini0.github.io/es/guia-equipo/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://luquini0.github.io/es/guia-automatizacion/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
 </urlset>
