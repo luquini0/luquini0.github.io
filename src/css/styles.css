@@ -425,6 +425,18 @@ body:not([data-lang]) .t{visibility:hidden;}
 }
 .projects-grid + .pgroup-title{margin-top:48px;}
 
+.suite-card{display:flex; gap:30px; align-items:center; margin-bottom:18px; padding:30px; background:#0b0b14; color:#f5f4ff; border:2px solid var(--text); box-shadow:6px 6px 0 0 #8b5cf6; transition:transform .2s ease, box-shadow .2s ease;}
+.suite-card:hover{transform:translate(-3px,-3px); box-shadow:9px 9px 0 0 #8b5cf6;}
+.suite-mark{width:150px; height:150px; flex:none;}
+.suite-card h3{font-size:clamp(24px,3.5vw,34px); margin:8px 0; text-transform:uppercase;}
+.suite-card p{color:#aaa7c6; font-size:14.5px; max-width:68ch;}
+.suite-tag,.suite-cta{display:inline-block; font-family:'JetBrains Mono', monospace; font-size:11.5px; font-weight:700; text-transform:uppercase; color:#17c964;}
+.suite-cta{margin-top:14px; color:#f5f4ff; border:2px solid #8b5cf6; padding:8px 14px;}
+@media (max-width:700px){.suite-card{flex-direction:column; text-align:center; padding:22px;} .suite-mark{width:110px; height:110px;}}
+@media (min-width:641px){.projects-grid.duo{grid-template-columns:repeat(2,1fr);}}
+.toolbox{margin-top:30px;}
+.toolbox + .pgroup-title{margin-top:48px;}
+
 /* ---------- Timeline ---------- */
 .timeline{position:relative; padding-left:28px; border-left:3px solid var(--text);}
 .tl-item{position:relative; padding-bottom:38px;}
@@ -436,6 +448,10 @@ body:not([data-lang]) .t{visibility:hidden;}
 .tl-org{color:var(--accent); font-size:14px;}
 .tl-dates{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-faint); margin-bottom:10px;}
 .tl-desc{color:var(--text-dim); font-size:14.5px; max-width:64ch;}
+.tl-social{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px;}
+.tl-social a{display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--text-faint); transition:color .2s ease;}
+.tl-social a:hover{color:var(--accent-2);}
+.tl-social .icon{width:13px; height:13px;}
 .badge-current{font-size:10.5px; font-family:'JetBrains Mono', monospace; font-weight:700; background:var(--accent-2); color:#0a0a08; border:2px solid var(--text); padding:3px 9px;}
 
 /* ---------- Education ---------- */

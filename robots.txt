@@ -11,3 +11,4 @@ Sitemap: https://luquini0.github.io/Tap/sitemap.xml
 Sitemap: https://luquini0.github.io/HuertaUrbana/sitemap.xml
 Sitemap: https://luquini0.github.io/estrategia.financiera/sitemap.xml
 Sitemap: https://luquini0.github.io/ArteOrganica/sitemap.xml
+Sitemap: https://luquini0.github.io/social-studio-suite/sitemap.xml

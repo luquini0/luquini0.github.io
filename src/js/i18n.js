@@ -25,9 +25,8 @@
   }
   window.__setLang = applyLang;
 
-  /* ---------------- language auto-detect (timezone + geolocation) ---------------- */
+  /* ---------------- language auto-detect (saved choice, timezone, browser) ---------------- */
   var ES_TZ_HINTS = ['America/Argentina','America/Mexico_City','America/Bogota','America/Lima','America/Santiago','America/Caracas','America/Montevideo','America/Asuncion','America/La_Paz','America/Guayaquil','Europe/Madrid'];
-  var ES_COUNTRIES = ['AR','MX','ES','CO','PE','CL','VE','UY','PY','BO','EC','GT','CU','HN','SV','NI','CR','PA','DO','PR'];
 
   function detectInitialLang(){
     try{
@@ -42,27 +41,7 @@
     return 'es';
   }
 
-  // Best-effort refinement: if geolocation permission is already granted from
-  // a previous visit, this resolves silently (no prompt) per browser policy.
-  // If not yet decided, the browser shows its native "allow location" prompt.
-  function refineLangByGeo(){
-    try{
-      if(localStorage.getItem('luq_lang')) return; // user already made an explicit choice
-      if(!('geolocation' in navigator)) return;
-      navigator.geolocation.getCurrentPosition(function(pos){
-        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + pos.coords.latitude + '&longitude=' + pos.coords.longitude + '&localityLanguage=en')
-          .then(function(r){ return r.json(); })
-          .then(function(data){
-            var cc = (data && data.countryCode) || '';
-            window.__setLang(ES_COUNTRIES.indexOf(cc) >= 0 ? 'es' : 'en');
-          })
-          .catch(function(){});
-      }, function(){ /* denied/unavailable: keep current guess, no error shown */ }, { timeout:6000, maximumAge:3600000 });
-    } catch(e){}
-  }
-
   applyLang(detectInitialLang());
-  refineLangByGeo();
 
   document.getElementById('langEs').addEventListener('click', function(){ applyLang('es'); localStorage.setItem('luq_lang','es'); });
   document.getElementById('langEn').addEventListener('click', function(){ applyLang('en'); localStorage.setItem('luq_lang','en'); });

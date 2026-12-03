@@ -1013,6 +1013,10 @@
     ]; };
 
     var PROJECT_LIST = function(){ return [
+      tr('Social Studio Suite — luquini0.github.io/social-studio-suite (propio, próximamente)', 'Social Studio Suite — luquini0.github.io/social-studio-suite (own build, coming soon)'),
+      tr('Kaleido Studio — arte generativo en tiempo real (propio, próximamente)', 'Kaleido Studio — real-time generative art (own build, coming soon)'),
+      tr('Publicador automático para Instagram (propio)', 'Instagram auto publisher (own build)'),
+      tr('Auditoría y guías gratis — luquini0.github.io/es/audit (propio)', 'Free audit & guides — luquini0.github.io/audit (own build)'),
       tr("Luquini0's Interactive (propio)", "Luquini0's Interactive (own build)"),
       tr('Portfolio, versión anterior (propio)', 'Old Portfolio (own build)'),
       tr('Rie La Huerta — rielahuerta.com (propio, en producción)', 'Rie La Huerta — rielahuerta.com (own build, live)'),
